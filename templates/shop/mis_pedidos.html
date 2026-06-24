@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block title %}Mis pedidos — ShopDjango{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>Mis pedidos</h1>
+  <p>Historial de compras de {{ user.get_full_name|default:user.username }}</p>
+</div>
+
+{% if pedidos %}
+  {% for pedido in pedidos %}
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:1.25rem;overflow:hidden;box-shadow:var(--shadow);">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:.85rem 1.25rem;border-bottom:1px solid var(--border);background:var(--bg);">
+      <div style="display:flex;align-items:center;gap:1rem;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        <strong>Pedido #{{ pedido.id }}</strong>
+        <span class="estado-badge estado-{{ pedido.estado }}">{{ pedido.get_estado_display }}</span>
+      </div>
+      <span style="font-size:.85rem;color:var(--text-muted);">{{ pedido.creado|date:"d/m/Y H:i" }}</span>
+    </div>
+
+    <div style="padding:1rem 1.25rem;">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Producto</th>
+              <th>Cantidad</th>
+              <th>Precio unit.</th>
+              <th>Subtotal</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in pedido.items.all %}
+            <tr>
+              <td>{{ item.producto.nombre }}</td>
+              <td>{{ item.cantidad }}</td>
+              <td>S/ {{ item.precio_unitario }}</td>
+              <td>S/ {{ item.subtotal }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:.75rem;font-size:.88rem;color:var(--text-muted);">
+        <span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          {{ pedido.direccion }}
+        </span>
+        <strong style="font-size:1rem;color:var(--text);">Total: S/ {{ pedido.total }}</strong>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+{% else %}
+  <div class="empty-state">
+    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+    <p>Aún no tienes pedidos.</p>
+    <a href="{% url 'catalogo' %}" class="btn btn-primary">Ir al catálogo</a>
+  </div>
+{% endif %}
+{% endblock %}

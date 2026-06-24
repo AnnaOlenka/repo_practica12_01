@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}Registro — ShopDjango{% endblock %}
+
+{% block content %}
+<div class="form-card">
+  <h2 style="display:flex;align-items:center;gap:.6rem;">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    Crear cuenta
+  </h2>
+
+  <form method="post" novalidate>
+    {% csrf_token %}
+
+    {% if form.non_field_errors %}
+      <div class="non-field-errors">
+        {% for error in form.non_field_errors %}{{ error }}{% endfor %}
+      </div>
+    {% endif %}
+
+    {% for field in form %}
+      <div class="form-group">
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% if field.errors %}
+          <ul class="errorlist">
+            {% for error in field.errors %}<li>{{ error }}</li>{% endfor %}
+          </ul>
+        {% endif %}
+      </div>
+    {% endfor %}
+
+    <button type="submit" class="btn btn-primary btn-full" style="margin-top:.5rem;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+      Registrarse
+    </button>
+  </form>
+
+  <hr class="divider">
+  <p style="text-align:center;font-size:.88rem;color:var(--text-muted);">
+    ¿Ya tienes cuenta? <a href="{% url 'login' %}">Ingresar</a>
+  </p>
+</div>
+{% endblock %}

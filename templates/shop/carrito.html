@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% block title %}Carrito — ShopDjango{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>Tu carrito</h1>
+</div>
+
+{% if items %}
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Producto</th>
+          <th>Precio unitario</th>
+          <th>Cantidad</th>
+          <th>Subtotal</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in items %}
+        <tr>
+          <td>
+            <a href="{% url 'detalle_producto' item.producto.slug %}">{{ item.producto.nombre }}</a>
+          </td>
+          <td>S/ {{ item.producto.precio }}</td>
+          <td>{{ item.cantidad }}</td>
+          <td>S/ {{ item.subtotal }}</td>
+          <td>
+            <a href="{% url 'quitar_carrito' item.producto.id %}" class="btn btn-danger btn-sm">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 011-1h4a1 1 0 011 1v2"/></svg>
+              Quitar
+            </a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="carrito-total">Total: S/ {{ total }}</div>
+
+  <div style="display:flex;gap:1rem;justify-content:flex-end;margin-top:1.5rem;">
+    <a href="{% url 'catalogo' %}" class="btn btn-outline">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      Seguir comprando
+    </a>
+    {% if user.is_authenticated %}
+      <a href="{% url 'checkout' %}" class="btn btn-primary">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        Confirmar pedido
+      </a>
+    {% else %}
+      <a href="{% url 'login' %}?next={% url 'checkout' %}" class="btn btn-primary">Ingresar para comprar</a>
+    {% endif %}
+  </div>
+
+{% else %}
+  <div class="empty-state">
+    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 001.99 1.61h9.72a2 2 0 001.99-1.61L23 6H6"/></svg>
+    <p>Tu carrito está vacío.</p>
+    <a href="{% url 'catalogo' %}" class="btn btn-primary">Ver catálogo</a>
+  </div>
+{% endif %}
+{% endblock %}
